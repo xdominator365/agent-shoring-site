@@ -4,7 +4,6 @@ import { FaqAccordion } from "./components/faq-accordion";
 import { NumberRoll } from "./components/number-roll";
 import { Slider } from "./components/slider";
 import { dataRules, faqs, needsYes, pricing, samples, services, site, steps } from "./content";
-import headshot from "./harshit.jpg";
 import type { Harbour } from "./scene/harbour";
 
 const usd = { style: "currency", currency: "USD", maximumFractionDigits: 0 } as const;
@@ -211,7 +210,7 @@ function Owner() {
   return (
     <section className="owner" id="owner">
       <div className="container">
-        <img src={headshot} alt="Harshit Yadav" width="800" height="800" loading="lazy" />
+        <img src="./harshit.jpg" alt="Harshit Yadav" width="800" height="800" loading="lazy" />
         <div>
           <h2>Harshit Yadav owns every result</h2>
           <p className="lead">Harshit is a software engineer in New Delhi who works with Python, React, AWS and Terraform, and is an AWS Certified Developer.</p>

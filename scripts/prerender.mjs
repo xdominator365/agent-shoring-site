@@ -6,5 +6,9 @@ const file = new URL("../dist/index.html", import.meta.url);
 const page = await readFile(file, "utf8");
 const marker = '<div id="root"></div>';
 if (!page.includes(marker)) throw new Error("dist/index.html has no empty root");
-await writeFile(file, page.replace(marker, () => `<div id="root">${html()}</div>`));
+const text = html();
+// A path from the domain root breaks on GitHub Pages, where the site lives in a folder.
+const rooted = text.match(/(?:src|href)="\/[^"]*"/);
+if (rooted) throw new Error(`Use a relative path (put the file in public/): ${rooted[0]}`);
+await writeFile(file, page.replace(marker, () => `<div id="root">${text}</div>`));
 await rm(new URL("../.prerender", import.meta.url), { recursive: true });
