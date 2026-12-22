@@ -52,7 +52,9 @@ export function Contact() {
           </div>
           <div className="actions">
             <button className="button" type="submit">{site.contactEmail ? "Open it in your email" : "Copy the message"}</button>
-            {!site.contactEmail && (
+            {site.contactEmail ? (
+              <a className="button is-quiet" href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a>
+            ) : (
               <a className="button is-quiet" href={site.portfolio} target="_blank" rel="noreferrer">Contact Harshit</a>
             )}
           </div>

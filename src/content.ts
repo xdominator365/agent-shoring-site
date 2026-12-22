@@ -4,7 +4,7 @@
 export const site = {
   portfolio: "https://xdominator365.github.io/myportfolio/",
   /** Business email for new jobs. While it is empty, the contact form sends people to the portfolio. */
-  contactEmail: "",
+  contactEmail: "agentshoring@gmail.com",
 };
 
 /** Set `foundingOpen` to false when five clients have signed. The offer then leaves the page. */
