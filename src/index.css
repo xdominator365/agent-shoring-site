@@ -93,6 +93,20 @@ h3 { font-size: var(--text-title); font-weight: 680; line-height: 1.15; letter-s
 .dock-detail .tools { margin-top: var(--space-xs); }
 .dock-detail .tools { color: var(--color-muted); font-size: var(--text-sm); }
 
+/* ---- why us ---- */
+.why { padding-block: var(--section-gap); background: var(--color-paper-2); }
+.why h2 { max-width: 15em; }
+.why .lead { margin-top: var(--space-lg); }
+.choice { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); margin-top: var(--space-2xl); }
+.choice article, .choice dl { display: grid; grid-template-rows: subgrid; row-gap: 0; }
+.choice article { grid-row: span 5; padding: var(--space-xl); border-radius: var(--radius-card); }
+.choice article:first-child { padding-left: 0; }
+.choice article:last-child { background: var(--color-water); color: var(--color-on-water); }
+.choice dl { grid-row: span 4; margin: 0; }
+.choice dl > div { margin-top: var(--space-lg); padding-top: var(--space-md); border-top: 1px solid color-mix(in oklab, currentColor 28%, transparent); }
+.choice dt { font-size: var(--text-sm); }
+.choice dd { margin: var(--space-2xs) 0 0; max-width: 48ch; font-weight: 550; }
+
 /* ---- prices ---- */
 .prices { padding-block: var(--section-gap-l) var(--section-gap); }
 .prices-head { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--gap-columns); align-items: end; }
@@ -126,6 +140,12 @@ h3 { font-size: var(--text-title); font-weight: 680; line-height: 1.15; letter-s
 .work h2 { max-width: 17em; }
 .work .lead { margin-top: var(--space-lg); max-width: 54ch; }
 .samples { display: grid; gap: var(--space-xl); margin: var(--space-2xl) 0 0; padding: 0; list-style: none; }
+.samples li { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--gap-columns); align-items: start; }
+.samples p { margin-top: var(--space-md); max-width: 48ch; }
+.samples table { width: 100%; border-collapse: collapse; }
+.samples th, .samples td { width: 50%; padding: var(--space-md) var(--space-md) var(--space-md) 0; border-bottom: 1px solid var(--color-rule); text-align: left; vertical-align: top; }
+.samples th { padding-top: 0; font-size: var(--text-sm); font-weight: 400; }
+.samples td:last-child { font-weight: 650; }
 
 /* ---- questions, contact, footer ---- */
 .questions { padding-block: var(--section-gap); }
@@ -156,12 +176,15 @@ footer a { display: inline-flex; align-items: center; min-height: 44px; }
   .hero .actions { margin-top: var(--space-lg); }
   .step, .docks { min-height: 100svh; align-items: flex-end; padding-bottom: var(--space-lg); }
   .panel { max-width: 34rem; padding: var(--space-lg); }
-  .prices-head, .rates, .talk, .owner .container, .questions .container, .contact .container, .data-rules { grid-template-columns: minmax(0, 1fr); gap: var(--space-xl); }
+  .prices-head, .rates, .talk, .owner .container, .questions .container, .contact .container, .data-rules, .samples li { grid-template-columns: minmax(0, 1fr); gap: var(--space-xl); }
   .rates, .talk { margin-top: var(--space-2xl); }
   .dock-list { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: var(--space-md); }
   .dock-detail { min-height: 9rem; }
   .budget { padding-block: 0; }
   .estimate { padding: var(--space-lg); }
+  .choice { grid-template-columns: minmax(0, 1fr); gap: var(--space-xl); }
+  .choice article { padding: var(--space-lg); }
+  .choice article:first-child { padding: 0; }
 }
 @media (max-width: 40rem) {
   .top nav { gap: var(--space-md); }
