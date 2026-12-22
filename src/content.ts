@@ -55,6 +55,42 @@ export const services = [
   { name: "Interface design", job: "Redesign a form that people give up on, with before and after.", tools: "Screens, wireframes, design systems" },
 ];
 
+/** Honest on purpose: small jobs are cheaper with AI alone, and the page says so. */
+export const choice = [
+  {
+    title: "Use AI yourself",
+    rows: [
+      ["Good for", "Emails, blog drafts, summaries, simple spreadsheets, and anything you can check yourself."],
+      ["How it goes", "You ask, test and fix until it is right."],
+      ["Who checks it", "You do."],
+      ["What it costs", "Your AI plan and your own hours. If you have the time, this will cost you less."],
+    ],
+  },
+  {
+    title: "Hire Agent-shoring",
+    rows: [
+      ["Good for", "Connecting your apps, work on a live system, logins and payment steps, and jobs where a mistake would cost you money."],
+      ["How it goes", "A short brief, a fixed price, the build, a separate check, then Harshit’s approval."],
+      ["Who checks it", "A second agent tests it against your brief. Then Harshit checks it before you get it."],
+      ["What it costs", "One fixed price for the job, agreed before we start."],
+    ],
+  },
+];
+
+/** Harshit's own record, from the portfolio's src/data/content.js. Change it there first. Never present it as Agent-shoring client work. */
+export const strengths: { area: string; proof: string; link?: { text: string; href: string } }[] = [
+  { area: "Backends and APIs", proof: "Cut system failures by about 30% at Accenture. Found and fixed the hard kind of bug that appears only when many requests hit the same data at once." },
+  { area: "Speed under load", proof: "Raised peak load capacity by about 40% at Accenture, proven with load tests. Made database responses about 25% faster in an earlier job." },
+  { area: "Cloud and releases", proof: "Made releases about 50% faster by automating them with Terraform. AWS Certified Developer, Associate level, valid to 2029." },
+  { area: "Web apps", proof: "Took MyDhira, a practice trading app, from idea to live product with React, FastAPI and PostgreSQL. Try it yourself.", link: { text: "Open MyDhira", href: "https://dhira-gamma.vercel.app/" } },
+];
+
+export const nextSteps = [
+  "We write a short brief and ask about anything that is missing.",
+  "You get a fixed price that Harshit has approved.",
+  "Nothing starts until you say yes in writing.",
+];
+
 export const needsYes = ["Message your customers", "Spend your money", "Delete your data", "Change your live system"];
 
 export const dataRules = [
@@ -64,9 +100,21 @@ export const dataRules = [
 ];
 
 /** Finished sample projects. Never list one as client work. The section shows them once there is at least one. */
-export const samples: { title: string; result: string; href: string }[] = [];
+export const samples: { title: string; about: string; tests: [did: string, got: string][]; lesson: string }[] = [
+  {
+    title: "Website form to Google Sheet, with one welcome email",
+    about: "Practice work for a made-up cleaning company. We ran these tests in a real Google account.",
+    tests: [
+      ["Sent the same form twice", "One row and one email"],
+      ["Sent 10 copies at the same moment", "One row"],
+      ["Renamed the sheet’s tab", "One alert email to the owner"],
+    ],
+    lesson: "Our own check failed the first version, because nobody was told when the tab’s name changed. We fixed that and tested it again.",
+  },
+];
 
 export const faqs = [
+  { question: "Why not just use Claude myself?", answer: "You can, and for small tasks you should. With us, you get a finished result at a fixed price. We test it against your brief, and Harshit checks it before you get it. If you have the time to do and check the work yourself, Claude alone will cost you less." },
   { question: "Is the work really done by AI?", answer: "Yes. The agents run on Claude by Anthropic. Harshit approves the proposal before you get it and the work before it is delivered." },
   { question: "What if I do not want AI to see my data?", answer: "Tell us before we start. We use AI on your data only with your written yes. Our agents are how we work, so without that yes we will not take the job." },
   { question: "What if I want changes?", answer: "One round of changes is part of the price. Your quote also says what an extra round costs." },

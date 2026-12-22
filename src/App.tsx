@@ -3,7 +3,7 @@ import { Contact } from "./Contact";
 import { FaqAccordion } from "./components/faq-accordion";
 import { NumberRoll } from "./components/number-roll";
 import { Slider } from "./components/slider";
-import { dataRules, faqs, needsYes, pricing, samples, services, site, steps } from "./content";
+import { choice, dataRules, faqs, needsYes, pricing, samples, services, site, steps, strengths } from "./content";
 import type { Harbour } from "./scene/harbour";
 
 const usd = { style: "currency", currency: "USD", maximumFractionDigits: 0 } as const;
@@ -12,7 +12,7 @@ function Voyage() {
   const root = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
   const harbour = useRef<Harbour | null>(null);
-  const [dock, setDock] = useState(3);
+  const [dock, setDock] = useState(0);
   const [approved, setApproved] = useState({ 1: false, 2: false });
   const [live, setLive] = useState(false);
 
@@ -27,7 +27,7 @@ function Voyage() {
         onDock: setDock,
       });
       harbour.current = scene;
-      scene.setDock(3);
+      scene.setDock(0);
       const stops = [...root.current.querySelectorAll<HTMLElement>("[data-stop]")];
       // The stop is where the middle of the window sits between the middles of two stops.
       const onScroll = () => {
@@ -91,7 +91,7 @@ function Voyage() {
       <section className="hero" data-stop>
         <div className="container">
           <h1>AI does the work. Harshit approves it.</h1>
-          <p className="lead">Software, data, cloud, design and marketing jobs at a fixed price.</p>
+          <p className="lead">Automation, software, data and cloud work at a fixed price, checked by a senior engineer.</p>
           <div className="actions">
             <a className="button" href="#contact">Discuss a job</a>
             <a className="button is-quiet" href="#how">Follow a job through</a>
@@ -137,6 +137,29 @@ function Voyage() {
         </div>
       </section>
     </div>
+  );
+}
+
+function Why() {
+  return (
+    <section className="why" id="why">
+      <div className="container">
+        <h2>When to use AI yourself, and when to hire us</h2>
+        <p className="lead">We use Claude too. You pay us for a finished result that someone has checked.</p>
+        <div className="choice">
+          {choice.map((c) => (
+            <article key={c.title}>
+              <h3>{c.title}</h3>
+              <dl>
+                {c.rows.map(([term, text]) => (
+                  <div key={term}><dt>{term}</dt><dd>{text}</dd></div>
+                ))}
+              </dl>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
   );
 }
 
@@ -212,10 +235,21 @@ function Owner() {
       <div className="container">
         <img src="./harshit.jpg" alt="Harshit Yadav" width="800" height="800" loading="lazy" />
         <div>
-          <h2>Harshit Yadav owns every result</h2>
-          <p className="lead">Harshit is a software engineer in New Delhi who works with Python, React, AWS and Terraform, and is an AWS Certified Developer.</p>
-          <p>Small companies often need a specialist for one job, not a full team. Here agents do that job, and one named person answers for it.</p>
-          <a className="button is-dark" href={site.portfolio} target="_blank" rel="noreferrer">See Harshit’s portfolio</a>
+          <h2>Your job is in experienced hands</h2>
+          <p className="lead">Harshit Yadav is a senior engineer with more than 4 years of experience, over 3 of them at Accenture. AI brings the speed. Harshit brings the judgment, and answers for every result.</p>
+          <a className="button is-quiet" href={site.portfolio} target="_blank" rel="noreferrer">See Harshit’s portfolio</a>
+        </div>
+        <div className="strengths">
+          <h3>Proven on real systems</h3>
+          <dl>
+            {strengths.map((s) => (
+              <div key={s.area}>
+                <dt>{s.area}</dt>
+                <dd>{s.proof} {s.link && <a href={s.link.href} target="_blank" rel="noreferrer">{s.link.text}</a>}</dd>
+              </div>
+            ))}
+          </dl>
+          <p>These results are from Harshit’s own jobs and projects, not from Agent-shoring clients.</p>
         </div>
       </div>
     </section>
@@ -229,11 +263,21 @@ function Work() {
         {samples.length ? (
           <>
             <h2>Sample projects</h2>
+            <p className="lead">We are new and have no client stories yet. Until a client agrees to share one, we show practice work and say so.</p>
             <ul className="samples">
               {samples.map((s) => (
                 <li key={s.title}>
-                  <h3><a href={s.href}>{s.title}</a></h3>
-                  <p>Sample project. {s.result}</p>
+                  <div>
+                    <h3>Sample project: {s.title}</h3>
+                    <p>{s.about}</p>
+                    <p>{s.lesson}</p>
+                  </div>
+                  <table>
+                    <thead><tr><th scope="col">What we did</th><th scope="col">What happened</th></tr></thead>
+                    <tbody>
+                      {s.tests.map(([did, got]) => <tr key={did}><td>{did}</td><td>{got}</td></tr>)}
+                    </tbody>
+                  </table>
                 </li>
               ))}
             </ul>
@@ -257,16 +301,18 @@ export function App() {
           <a className="wordmark" href="#top">Agent-shoring</a>
           <a href="#how">How it works</a>
           <a href="#services">Services</a>
+          <a href="#why">Why us</a>
+          <a href="#owner">Owner</a>
           <a href="#prices">Prices</a>
           <a href="#safety">Safety</a>
-          <a href="#owner">Owner</a>
         </nav>
       </header>
       <main id="top">
         <Voyage />
+        <Why />
+        <Owner />
         <Prices />
         <Safety />
-        <Owner />
         <Work />
         <section className="questions" id="questions">
           <div className="container">

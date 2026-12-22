@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { site } from "./content";
+import { nextSteps, site } from "./content";
 
 /** Writes the visitor's message for them. Nothing is sent or stored by this page. */
 export function Contact() {
@@ -36,6 +36,10 @@ export function Contact() {
         <div>
           <h2>Tell us the job</h2>
           <p className="lead">Write it in your own words. Leave out passwords and private data.</p>
+          <h3>What happens next</h3>
+          <ol>
+            {nextSteps.map((s) => <li key={s}>{s}</li>)}
+          </ol>
         </div>
         <form onSubmit={submit}>
           <label htmlFor="need">What do you need?</label>
