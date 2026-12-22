@@ -3,7 +3,7 @@ import { Contact } from "./Contact";
 import { FaqAccordion } from "./components/faq-accordion";
 import { NumberRoll } from "./components/number-roll";
 import { Slider } from "./components/slider";
-import { choice, dataRules, faqs, needsYes, pricing, samples, services, site, steps } from "./content";
+import { choice, dataRules, faqs, needsYes, pricing, samples, services, site, steps, strengths } from "./content";
 import type { Harbour } from "./scene/harbour";
 
 const usd = { style: "currency", currency: "USD", maximumFractionDigits: 0 } as const;
@@ -91,7 +91,7 @@ function Voyage() {
       <section className="hero" data-stop>
         <div className="container">
           <h1>AI does the work. Harshit approves it.</h1>
-          <p className="lead">Finished, tested work at a fixed price: automation, software, data, cloud and design.</p>
+          <p className="lead">Automation, software, data and cloud work at a fixed price, checked by a senior engineer.</p>
           <div className="actions">
             <a className="button" href="#contact">Discuss a job</a>
             <a className="button is-quiet" href="#how">Follow a job through</a>
@@ -235,10 +235,21 @@ function Owner() {
       <div className="container">
         <img src="./harshit.jpg" alt="Harshit Yadav" width="800" height="800" loading="lazy" />
         <div>
-          <h2>Harshit Yadav owns every result</h2>
-          <p className="lead">Harshit is a software engineer in New Delhi who works with Python, React, AWS and Terraform, and is an AWS Certified Developer.</p>
-          <p>Small companies often need a specialist for one job, not a full team. Here agents do that job, and one named person answers for it.</p>
-          <a className="button is-dark" href={site.portfolio} target="_blank" rel="noreferrer">See Harshit’s portfolio</a>
+          <h2>A senior engineer answers for your job</h2>
+          <p className="lead">Harshit Yadav has built software for more than 4 years, over 3 of them at Accenture. AI makes the work fast. Harshit decides if it is good enough for you.</p>
+          <a className="button is-quiet" href={site.portfolio} target="_blank" rel="noreferrer">See Harshit’s portfolio</a>
+        </div>
+        <div className="strengths">
+          <h3>Where Harshit is strongest</h3>
+          <dl>
+            {strengths.map((s) => (
+              <div key={s.area}>
+                <dt>{s.area}</dt>
+                <dd>{s.proof} {s.link && <a href={s.link.href} target="_blank" rel="noreferrer">{s.link.text}</a>}</dd>
+              </div>
+            ))}
+          </dl>
+          <p>These results are from Harshit’s own jobs and projects, not from Agent-shoring clients.</p>
         </div>
       </div>
     </section>
@@ -291,17 +302,17 @@ export function App() {
           <a href="#how">How it works</a>
           <a href="#services">Services</a>
           <a href="#why">Why us</a>
+          <a href="#owner">Owner</a>
           <a href="#prices">Prices</a>
           <a href="#safety">Safety</a>
-          <a href="#owner">Owner</a>
         </nav>
       </header>
       <main id="top">
         <Voyage />
         <Why />
+        <Owner />
         <Prices />
         <Safety />
-        <Owner />
         <Work />
         <section className="questions" id="questions">
           <div className="container">
