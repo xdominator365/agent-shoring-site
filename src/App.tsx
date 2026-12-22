@@ -235,12 +235,12 @@ function Owner() {
       <div className="container">
         <img src="./harshit.jpg" alt="Harshit Yadav" width="800" height="800" loading="lazy" />
         <div>
-          <h2>A senior engineer answers for your job</h2>
-          <p className="lead">Harshit Yadav has built software for more than 4 years, over 3 of them at Accenture. AI makes the work fast. Harshit decides if it is good enough for you.</p>
+          <h2>Your job is in experienced hands</h2>
+          <p className="lead">Harshit Yadav is a senior engineer with more than 4 years of experience, over 3 of them at Accenture. AI brings the speed. Harshit brings the judgment, and answers for every result.</p>
           <a className="button is-quiet" href={site.portfolio} target="_blank" rel="noreferrer">See Harshit’s portfolio</a>
         </div>
         <div className="strengths">
-          <h3>Where Harshit is strongest</h3>
+          <h3>Proven on real systems</h3>
           <dl>
             {strengths.map((s) => (
               <div key={s.area}>

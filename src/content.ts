@@ -79,10 +79,10 @@ export const choice = [
 
 /** Harshit's own record, from the portfolio's src/data/content.js. Change it there first. Never present it as Agent-shoring client work. */
 export const strengths: { area: string; proof: string; link?: { text: string; href: string } }[] = [
-  { area: "Backends and APIs", proof: "At Accenture, built Python services on AWS and cut system failures by about 30%, by fixing errors that appeared when many requests hit the same data." },
-  { area: "Speed under load", proof: "Load tested systems at Accenture and raised what they could handle at peak by about 40%. In an earlier job, made database responses about 25% faster." },
-  { area: "Cloud and releases", proof: "Automated releases with Terraform, which made them about 50% faster. AWS Certified Developer, Associate level, valid to 2029." },
-  { area: "Web apps", proof: "Designed and built MyDhira, a practice trading app with React, FastAPI and PostgreSQL.", link: { text: "Open MyDhira", href: "https://dhira-gamma.vercel.app/" } },
+  { area: "Backends and APIs", proof: "Cut system failures by about 30% at Accenture. Found and fixed the hard kind of bug that appears only when many requests hit the same data at once." },
+  { area: "Speed under load", proof: "Raised peak load capacity by about 40% at Accenture, proven with load tests. Made database responses about 25% faster in an earlier job." },
+  { area: "Cloud and releases", proof: "Made releases about 50% faster by automating them with Terraform. AWS Certified Developer, Associate level, valid to 2029." },
+  { area: "Web apps", proof: "Took MyDhira, a practice trading app, from idea to live product with React, FastAPI and PostgreSQL. Try it yourself.", link: { text: "Open MyDhira", href: "https://dhira-gamma.vercel.app/" } },
 ];
 
 export const nextSteps = [
