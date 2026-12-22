@@ -19,3 +19,8 @@ Prices and promises follow `docs/pricing-and-offer.md` and `CLAUDE.md` in the ag
 When five clients have signed, set `foundingOpen` to `false`.
 
 The FAQ list, slider and rolling numbers come from [Hairline UI](https://hairlineui.com) (MIT).
+
+## Publishing
+
+Every change merged to `main` is built and published to
+https://xdominator365.github.io/agent-shoring-site/ by `.github/workflows/pages.yml`.
