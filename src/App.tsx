@@ -266,13 +266,15 @@ function Profiles() {
           {profiles.map((p) => (
             <li key={p.name}>
               <a className="crate" href={p.href} target="_blank" rel="noreferrer">
-                <span className="crate-top" aria-hidden="true" />
-                <span className="crate-end" aria-hidden="true" />
-                <span className="crate-front">
-                  <strong>{p.name}</strong>
-                  <span className="crate-offer">{p.offer}</span>
-                  <span>{p.detail}</span>
-                  <span className="crate-go">Open {p.name} profile</span>
+                <span className="crate-body">
+                  <span className="crate-top" aria-hidden="true" />
+                  <span className="crate-end" aria-hidden="true" />
+                  <span className="crate-front">
+                    <strong>{p.name}</strong>
+                    <span className="crate-offer">{p.offer}</span>
+                    <span>{p.detail}</span>
+                    <span className="crate-go">Open {p.name} profile</span>
+                  </span>
                 </span>
               </a>
             </li>
