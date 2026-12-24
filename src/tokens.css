@@ -15,6 +15,8 @@
   --color-ink: oklch(24% 0.04 212); --color-ink-2: oklch(36% 0.04 210); --color-muted: oklch(46% 0.035 208);
   --color-rule: oklch(78% 0.03 204);
   --color-accent: oklch(84% 0.17 88); --color-accent-press: oklch(78% 0.165 86); --color-accent-ink: oklch(24% 0.04 212);
+  /* container paint, from the canal model */
+  --color-crate-1: oklch(45% 0.09 165); --color-crate-2: oklch(48% 0.16 30); --color-crate-3: oklch(33% 0.045 215);
   --color-on-water: oklch(96% 0.012 195); --color-focus: oklch(24% 0.04 212);
 
   --font-display: "Archivo Variable", ui-sans-serif, sans-serif; --font-body: "Archivo Variable", ui-sans-serif, system-ui, sans-serif;

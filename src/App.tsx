@@ -3,7 +3,7 @@ import { Contact } from "./Contact";
 import { FaqAccordion } from "./components/faq-accordion";
 import { NumberRoll } from "./components/number-roll";
 import { Slider } from "./components/slider";
-import { choice, dataRules, faqs, needsYes, pricing, samples, services, site, steps, strengths } from "./content";
+import { choice, dataRules, faqs, needsYes, pricing, profiles, samples, services, site, steps, strengths } from "./content";
 import type { Harbour } from "./scene/harbour";
 
 const usd = { style: "currency", currency: "USD", maximumFractionDigits: 0 } as const;
@@ -256,6 +256,33 @@ function Owner() {
   );
 }
 
+function Profiles() {
+  return (
+    <section className="profiles" id="profiles">
+      <div className="container">
+        <h2>Find Harshit where you already hire</h2>
+        <p className="lead">Open a profile to see the work and get in touch.</p>
+        <ul>
+          {profiles.map((p) => (
+            <li key={p.name}>
+              <a className="crate" href={p.href} target="_blank" rel="noreferrer">
+                <span className="crate-top" aria-hidden="true" />
+                <span className="crate-end" aria-hidden="true" />
+                <span className="crate-front">
+                  <strong>{p.name}</strong>
+                  <span className="crate-offer">{p.offer}</span>
+                  <span>{p.detail}</span>
+                  <span className="crate-go">Open {p.name} profile</span>
+                </span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  );
+}
+
 function Work() {
   return (
     <section className="work" id="work">
@@ -311,6 +338,7 @@ export function App() {
         <Voyage />
         <Why />
         <Owner />
+        <Profiles />
         <Prices />
         <Safety />
         <Work />
@@ -326,6 +354,7 @@ export function App() {
         <div className="container">
           <p>Agent-shoring is run by Harshit Yadav from New Delhi, India.</p>
           <a href={site.portfolio} target="_blank" rel="noreferrer">Portfolio</a>
+          {profiles.map((p) => <a key={p.name} href={p.href} target="_blank" rel="noreferrer">{p.name}</a>)}
           <a href="#top">Back to top</a>
         </div>
       </footer>

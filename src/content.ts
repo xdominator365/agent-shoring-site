@@ -85,6 +85,13 @@ export const strengths: { area: string; proof: string; link?: { text: string; hr
   { area: "Web apps", proof: "Took MyDhira, a practice trading app, from idea to live product with React, FastAPI and PostgreSQL. Try it yourself.", link: { text: "Open MyDhira", href: "https://dhira-gamma.vercel.app/" } },
 ];
 
+/** Harshit's public profiles. Each link was opened signed out on 2026-12-24. Keep the details true to what the profile shows. */
+export const profiles = [
+  { name: "Upwork", offer: "Hire for one job or by the hour", detail: "See Harshit’s skills, projects and hourly rate.", href: "https://www.upwork.com/freelancers/~0173ce08588370d77d" },
+  { name: "Fiverr", offer: "Pick a ready package", detail: "Each one shows its price and delivery time. The username is kushagra_yadav.", href: "https://www.fiverr.com/kushagra_yadav" },
+  { name: "Contra", offer: "Look at the work first", detail: "See MyDhira and a sample automation, with pictures.", href: "https://contra.com/harshit_xizz5s12" },
+];
+
 export const nextSteps = [
   "We write a short brief and ask about anything that is missing.",
   "You get a fixed price that Harshit has approved.",
